@@ -15,10 +15,10 @@ body {
   background-color: #f1f5f9;
   color: #1e293b;
   line-height: 1.6;
-  padding-bottom: 40px;
+  padding-bottom: 50px;
 }
 header {
-  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
   color: white;
   text-align: center;
   padding: 25px 15px;
@@ -40,22 +40,25 @@ input[name="tabs"] {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 .tab-label {
   flex: 1;
   text-align: center;
-  padding: 15px 8px;
+  padding: 14px 4px;
+  font-size: 0.85rem;
   font-weight: bold;
   color: #64748b;
   cursor: pointer;
   border-bottom: 3px solid transparent;
+  transition: 0.2s;
 }
 #tab1:checked ~ .tab-bar label[for="tab1"],
 #tab2:checked ~ .tab-bar label[for="tab2"],
-#tab3:checked ~ .tab-bar label[for="tab3"] {
-  color: #1e40af;
-  border-bottom: 3px solid #1e40af;
+#tab3:checked ~ .tab-bar label[for="tab3"],
+#tab4:checked ~ .tab-bar label[for="tab4"] {
+  color: #1d4ed8;
+  border-bottom: 3px solid #1d4ed8;
   background-color: #eff6ff;
 }
 .container {
@@ -68,19 +71,25 @@ input[name="tabs"] {
 }
 #tab1:checked ~ .container #sec1,
 #tab2:checked ~ .container #sec2,
-#tab3:checked ~ .container #sec3 {
+#tab3:checked ~ .container #sec3,
+#tab4:checked ~ .container #sec4 {
   display: block;
+  animation: slideUp 0.35s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .card {
   background: white;
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  border-left: 5px solid #3b82f6;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border-left: 5px solid #2563eb;
 }
 .card h3 {
-  color: #1e40af;
+  color: #1e3a8a;
   margin-bottom: 8px;
 }
 .badge {
@@ -103,6 +112,28 @@ input[name="tabs"] {
   white-space: pre-wrap;
   word-break: break-word;
   direction: ltr;
+}
+.nav-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.btn-next, .btn-prev {
+  flex: 1;
+  text-align: center;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+}
+.btn-next {
+  background: #1d4ed8;
+  color: white;
+}
+.btn-prev {
+  background: #e2e8f0;
+  color: #1e293b;
 }
 .quiz-item {
   margin-bottom: 20px;
@@ -128,7 +159,7 @@ input[name="tabs"] {
   font-weight: bold;
 }
 .ans-correct:checked + .quiz-opt::after {
-  content: " ✅ ትክክል!";
+  content: " ✅ ትክክል! (+1 ነጥብ)";
 }
 .ans-wrong:checked + .quiz-opt {
   background-color: #fee2e2;
@@ -136,7 +167,33 @@ input[name="tabs"] {
   color: #b91c1c;
 }
 .ans-wrong:checked + .quiz-opt::after {
-  content: " ❌ ስህተት! ሌላ ይሞክሩ";
+  content: " ❌ ስህተት!";
+}
+.score-box {
+  background: #eff6ff;
+  border: 2px solid #2563eb;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #1e3a8a;
+}
+.score-box span::after {
+  content: "0 / 3";
+}
+#q1b:checked ~ .score-box span::after,
+#q2a:checked ~ .score-box span::after,
+#q3b:checked ~ .score-box span::after {
+  content: "1 / 3 🎉";
+}
+#q1b:checked ~ #q2a:checked ~ .score-box span::after,
+#q1b:checked ~ #q3b:checked ~ .score-box span::after,
+#q2a:checked ~ #q3b:checked ~ .score-box span::after {
+  content: "2 / 3 🔥";
+}
+#q1b:checked ~ #q2a:checked ~ #q3b:checked ~ .score-box span::after {
+  content: "3 / 3 🏆 በጣም ጎበዝ!";
 }
 </style>
 </head>
@@ -150,14 +207,17 @@ input[name="tabs"] {
 <input type="radio" name="tabs" id="tab1" checked>
 <input type="radio" name="tabs" id="tab2">
 <input type="radio" name="tabs" id="tab3">
+<input type="radio" name="tabs" id="tab4">
 
 <div class="tab-bar">
   <label for="tab1" class="tab-label">1. ደረጃዎች</label>
   <label for="tab2" class="tab-label">2. ቋንቋዎች</label>
-  <label for="tab3" class="tab-label">3. ፈተና (Quiz)</label>
+  <label for="tab3" class="tab-label">3. AI እና ደህንነት</label>
+  <label for="tab4" class="tab-label">4. ፈተና</label>
 </div>
 
 <div class="container">
+
   <div id="sec1" class="section">
     <div class="card">
       <span class="badge">ደረጃ 1</span>
@@ -189,7 +249,12 @@ input[name="tabs"] {
       <h3>ለተጠቃሚ ማድረስ (Deployment)</h3>
       <p>ድረ-ገጽ ከሆነ ኢንተርኔት ላይ ይጫናል፣ የስልክ አፕ ከሆነ <b>Google Play Store</b> ላይ ይለቀቃል።</p>
     </div>
+
+    <div class="nav-btns">
+      <label for="tab2" class="btn-next">ወደ 2. ቋንቋዎች ቀጥል ➔</label>
+    </div>
   </div>
+
   <div id="sec2" class="section">
     <div class="card">
       <h3>🌐 HTML, CSS እና JavaScript</h3>
@@ -207,39 +272,67 @@ input[name="tabs"] {
       <p>ለአርቴፊሻል ኢንተለጀንስ (AI) እና ለድረ-ገጽ Backend በስፋት የሚጠቅም ቀላል ቋንቋ ነው።</p>
       <div class="code-box">print("ሰላም ዓለም!")</div>
     </div>
+
+    <div class="nav-btns">
+      <label for="tab1" class="btn-prev">⬅ ወደ ኋላ</label>
+      <label for="tab3" class="btn-next">ወደ 3. AI ቀጥል ➔</label>
+    </div>
+  </div>
+  <div id="sec3" class="section">
+    <div class="card">
+      <span class="badge">አዲስ ቴክኖሎጂ</span>
+      <h3>🤖 አርቴፊሻል ኢንተለጀንስ (AI)</h3>
+      <p>ኮምፒውተሮች እንደ ሰው እንዲያስቡ፣ ጽሑፍ እንዲጽፉ፣ ምስል እንዲፈጥሩ እና ኮድ እንዲያርሙ የሚያስችል የሶፍትዌር ዘርፍ ነው።</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">ጥበቃ</span>
+      <h3>🔒 የሳይበር ደህንነት (Cybersecurity)</h3>
+      <p>የተጠቃሚዎችን የይለፍ ቃል (Password) እና የባንክ መረጃ ከሰርጎ ገቦች (Hackers) የመጠበቅ ጥበብ ነው።</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">መሳሪያዎች</span>
+      <h3>🛠️ ኮድ መጻፊያ መተግበሪያዎች</h3>
+      <p><b>በኮምፒውተር፡</b> VS Code, Android Studio<br>
+      <b>በስልክ፡</b> TrebEdit, Acode, Spck Editor</p>
+    </div>
+
+    <div class="nav-btns">
+      <label for="tab2" class="btn-prev">⬅ ወደ ኋላ</label>
+      <label for="tab4" class="btn-next">ወደ 4. ፈተና ቀጥል ➔</label>
+    </div>
   </div>
 
-  <div id="sec3" class="section">
+  <div id="sec4" class="section">
     <div class="card">
       <h3>🧠 እውቀትዎን ይፈትሹ</h3>
 
-      <div class="quiz-item">
-        <p><b>1. ተጠቃሚው በስክሪኑ ላይ የሚያየው ክፍል ምን ይባላል?</b></p>
-        <input type="radio" name="q1" id="q1a" class="ans-wrong">
-        <label for="q1a" class="quiz-opt">Backend</label>
-        <input type="radio" name="q1" id="q1b" class="ans-correct">
-        <label for="q1b" class="quiz-opt">Frontend</label>
-        <input type="radio" name="q1" id="q1c" class="ans-wrong">
-        <label for="q1c" class="quiz-opt">Database</label>
-      </div>
+      <input type="radio" name="q1" id="q1a" class="ans-wrong">
+      <label for="q1a" class="quiz-opt">1ሀ. Backend (ተጠቃሚው የሚያየው ክፍል)</label>
+      <input type="radio" name="q1" id="q1b" class="ans-correct">
+      <label for="q1b" class="quiz-opt">1ለ. Frontend (ተጠቃሚው የሚያየው ክፍል)</label>
 
-      <div class="quiz-item">
-        <p><b>2. በሶፍትዌር ውስጥ ያለ ስህተት በእንግሊዝኛ ምን ይባላል?</b></p>
-        <input type="radio" name="q2" id="q2a" class="ans-correct">
-        <label for="q2a" class="quiz-opt">Bug</label>
-        <input type="radio" name="q2" id="q2b" class="ans-wrong">
-        <label for="q2b" class="quiz-opt">Server</label>
-      </div>
+      <input type="radio" name="q2" id="q2a" class="ans-correct">
+      <label for="q2a" class="quiz-opt">2ሀ. Bug (በሶፍትዌር ውስጥ ያለ ስህተት)</label>
+      <input type="radio" name="q2" id="q2b" class="ans-wrong">
+      <label for="q2b" class="quiz-opt">2ለ. Server (በሶፍትዌር ውስጥ ያለ ስህተት)</label>
 
-      <div class="quiz-item">
-        <p><b>3. ለAndroid እና ለiPhone በአንድ ጊዜ አፕ መስሪያው የቱ ነው?</b></p>
-        <input type="radio" name="q3" id="q3a" class="ans-wrong">
-        <label for="q3a" class="quiz-opt">HTML ብቻ</label>
-        <input type="radio" name="q3" id="q3b" class="ans-correct">
-        <label for="q3b" class="quiz-opt">Flutter</label>
+      <input type="radio" name="q3" id="q3a" class="ans-wrong">
+      <label for="q3a" class="quiz-opt">3ሀ. HTML ብቻ (ለAndroid እና iPhone)</label>
+      <input type="radio" name="q3" id="q3b" class="ans-correct">
+      <label for="q3b" class="quiz-opt">3ለ. Flutter (ለAndroid እና iPhone)</label>
+
+      <div class="score-box">
+        🏆 አጠቃላይ ውጤትዎ፡ <span></span>
       </div>
     </div>
+
+    <div class="nav-btns">
+      <label for="tab1" class="btn-prev">🔄 ወደ መጀመሪያው ገጽ ተመለስ</label>
+    </div>
   </div>
+
 </div>
 </body>
 </html>
