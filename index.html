@@ -265,3 +265,69 @@
     </div>
 
 </div>
+<script>
+    (function () {
+        var tabButtons = document.querySelectorAll(".tab-btn");
+        var sections = document.querySelectorAll(".section");
+
+        for (var i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].addEventListener("click", function () {
+                var targetId = this.getAttribute("data-target");
+
+                for (var j = 0; j < sections.length; j++) {
+                    sections[j].classList.remove("active");
+                }
+                for (var k = 0; k < tabButtons.length; k++) {
+                    tabButtons[k].classList.remove("active");
+                }
+
+                var activeSection = document.getElementById(targetId);
+                if (activeSection) {
+                    activeSection.classList.add("active");
+                }
+                this.classList.add("active");
+            });
+        }
+
+        var quizOptions = document.querySelectorAll(".quiz-option");
+        for (var m = 0; m < quizOptions.length; m++) {
+            quizOptions[m].addEventListener("click", function () {
+                var parent = this.parentElement;
+                var siblings = parent.querySelectorAll(".quiz-option");
+                var isCorrect = this.getAttribute("data-correct") === "true";
+
+                if (isCorrect) {
+                    this.classList.add("correct");
+                    if (this.textContent.indexOf("✅") === -1) {
+                        this.textContent = this.textContent + " ✅ ትክክል!";
+                    }
+                } else {
+                    this.classList.add("wrong");
+                    if (this.textContent.indexOf("❌") === -1) {
+                        this.textContent = this.textContent + " ❌ ስህተት!";
+                    }
+                }
+
+                for (var n = 0; n < siblings.length; n++) {
+                    siblings[n].disabled = true;
+                }
+            });
+        }
+
+        var resetBtn = document.getElementById("reset-quiz");
+        if (resetBtn) {
+            resetBtn.addEventListener("click", function () {
+                for (var p = 0; p < quizOptions.length; p++) {
+                    quizOptions[p].disabled = false;
+                    quizOptions[p].classList.remove("correct", "wrong");
+                    quizOptions[p].textContent = quizOptions[p].textContent
+                        .replace(" ✅ ትክክል!", "")
+                        .replace(" ❌ ስህተት!", "");
+                }
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>
