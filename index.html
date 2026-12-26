@@ -140,3 +140,107 @@ input[name="tabs"] {
 }
 </style>
 </head>
+<body>
+
+<header>
+  <h1>💻 የሶፍትዌር አሰራር መማሪያ</h1>
+  <p>ከመጀመሪያው ሀሳብ እስከ ሙሉ አፕሊኬሽን ግንባታ</p>
+</header>
+
+<input type="radio" name="tabs" id="tab1" checked>
+<input type="radio" name="tabs" id="tab2">
+<input type="radio" name="tabs" id="tab3">
+
+<div class="tab-bar">
+  <label for="tab1" class="tab-label">1. ደረጃዎች</label>
+  <label for="tab2" class="tab-label">2. ቋንቋዎች</label>
+  <label for="tab3" class="tab-label">3. ፈተና (Quiz)</label>
+</div>
+
+<div class="container">
+  <div id="sec1" class="section">
+    <div class="card">
+      <span class="badge">ደረጃ 1</span>
+      <h3>ዕቅድ እና ሀሳብ (Planning)</h3>
+      <p>ማንኛውም ሶፍትዌር የሚጀምረው "ምን ችግር እንፍታ?" ከሚል ጥያቄ ነው። የሶፍትዌሩ ዓላማ እና ተጠቃሚዎቹ በዝርዝር ይጻፋል።</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">ደረጃ 2</span>
+      <h3>ንድፍ ማውጣት (UI/UX Design)</h3>
+      <p>ሶፍትዌሩ ሲከፈት ምን እንደሚመስል፣ ቁልፎቹ የት እንደሚቀመጡ በስዕል ወይም እንደ <b>Figma</b> ባሉ መተግበሪያዎች ይዘጋጃል።</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">ደረጃ 3</span>
+      <h3>ኮድ መጻፍ (Development)</h3>
+      <p><b>Frontend:</b> ተጠቃሚው በስክሪኑ ላይ የሚያየው ክፍል።<br>
+      <b>Backend:</b> ከጀርባ መረጃ የሚያስቀምጥ (Database) ክፍል።</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">ደረጃ 4</span>
+      <h3>ሙከራ እና እርማት (Testing)</h3>
+      <p>ሶፍትዌሩ ስህተት (Bug) አለመኖሩን በተለያዩ ስልኮች እና ኮምፒውተሮች ላይ የማረጋገጥ ሂደት ነው።</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">ደረጃ 5</span>
+      <h3>ለተጠቃሚ ማድረስ (Deployment)</h3>
+      <p>ድረ-ገጽ ከሆነ ኢንተርኔት ላይ ይጫናል፣ የስልክ አፕ ከሆነ <b>Google Play Store</b> ላይ ይለቀቃል።</p>
+    </div>
+  </div>
+  <div id="sec2" class="section">
+    <div class="card">
+      <h3>🌐 HTML, CSS እና JavaScript</h3>
+      <p>ድረ-ገጾችን እና ቀላል የስልክ አፖችን ለመስራት የሚያገለግሉ መሰረታዊ ቋንቋዎች ናቸው።</p>
+      <div class="code-box">&lt;button&gt;እዚህ ይጫኑ&lt;/button&gt;</div>
+    </div>
+
+    <div class="card">
+      <h3>📱 Flutter (Dart) እና React Native</h3>
+      <p>አንድ ጊዜ ኮድ በመጻፍ ለሁለቱም <b>Android</b> እና <b>iPhone</b> የሚሰራ አፕ ለመስራት ያገለግላሉ።</p>
+    </div>
+
+    <div class="card">
+      <h3>🐍 Python</h3>
+      <p>ለአርቴፊሻል ኢንተለጀንስ (AI) እና ለድረ-ገጽ Backend በስፋት የሚጠቅም ቀላል ቋንቋ ነው።</p>
+      <div class="code-box">print("ሰላም ዓለም!")</div>
+    </div>
+  </div>
+
+  <div id="sec3" class="section">
+    <div class="card">
+      <h3>🧠 እውቀትዎን ይፈትሹ</h3>
+
+      <div class="quiz-item">
+        <p><b>1. ተጠቃሚው በስክሪኑ ላይ የሚያየው ክፍል ምን ይባላል?</b></p>
+        <input type="radio" name="q1" id="q1a" class="ans-wrong">
+        <label for="q1a" class="quiz-opt">Backend</label>
+        <input type="radio" name="q1" id="q1b" class="ans-correct">
+        <label for="q1b" class="quiz-opt">Frontend</label>
+        <input type="radio" name="q1" id="q1c" class="ans-wrong">
+        <label for="q1c" class="quiz-opt">Database</label>
+      </div>
+
+      <div class="quiz-item">
+        <p><b>2. በሶፍትዌር ውስጥ ያለ ስህተት በእንግሊዝኛ ምን ይባላል?</b></p>
+        <input type="radio" name="q2" id="q2a" class="ans-correct">
+        <label for="q2a" class="quiz-opt">Bug</label>
+        <input type="radio" name="q2" id="q2b" class="ans-wrong">
+        <label for="q2b" class="quiz-opt">Server</label>
+      </div>
+
+      <div class="quiz-item">
+        <p><b>3. ለAndroid እና ለiPhone በአንድ ጊዜ አፕ መስሪያው የቱ ነው?</b></p>
+        <input type="radio" name="q3" id="q3a" class="ans-wrong">
+        <label for="q3a" class="quiz-opt">HTML ብቻ</label>
+        <input type="radio" name="q3" id="q3b" class="ans-correct">
+        <label for="q3b" class="quiz-opt">Flutter</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
