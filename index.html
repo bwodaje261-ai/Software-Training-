@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የሶፍትዌር አሰራር ትምህርት</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --secondary: #3b82f6;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --accent: #10b981;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        nav button {
+            flex: 1;
+            padding: 14px 10px;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #64748b;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+        nav button.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            background-color: #eff6ff;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary);
+        }
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .code-box {
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            overflow-x: auto;
+            direction: ltr;
+        }
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .quiz-option:hover {
+            background: #e2e8f0;
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #15803d;
+            font-weight: bold;
+        }
+        .wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #b91c1c;
+        }
+        #quiz-result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>💻 የሶፍትዌር አሰራር መማሪያ</h1>
+    <p>ከመጀመሪያው ሀሳብ እስከ ሙሉ አፕሊኬሽን ግንባታ</p>
+</header>
+
+<nav>
+    <button class="tab-btn active" onclick="openTab('steps', this)">1. ደረጃዎች</button>
+    <button class="tab-btn" onclick="openTab('tools', this)">2. ቋንቋዎች</button>
+    <button class="tab-btn" onclick="openTab('quiz', this)">3. ፈተና (Quiz)</button>
+</nav>
+
+<div class="container">
+
+    <!-- ክፍል 1፡ የሶፍትዌር ግንባታ ደረጃዎች -->
+    <div id="steps" class="section active">
+        <div class="card">
+            <span class="badge">ደረጃ 1</span>
+            <h3>ዕቅድ እና ሀሳብ (Planning)</h3>
+            <p>ማንኛውም ሶፍትዌር የሚጀምረው "ምን ችግር እንፍታ?" ከሚል ጥያቄ ነው። የሶፍትዌሩ ዓላማ፣ ተጠቃሚዎቹ እነማን እንደሆኑ እና ምን ምን አገልግሎቶችን እንደሚሰጥ በዝርዝር ይጻፋል።</p>
+        </div>
+
+        <div class="card">
+            <span class="badge">ደረጃ 2</span>
+            <h3>ንድፍ ማውጣት (UI/UX Design)</h3>
+            <p>ሶፍትዌሩ ሲከፈት ምን እንደሚመስል፣ ቁልፎቹ (Buttons) የት እንደሚቀመጡ እና ቀለማቱ እንዴት እንደሚዋሃዱ በስዕል ወይም እንደ <b>Figma</b> ባሉ መተግበሪያዎች የሚዘጋጅበት ደረጃ ነው።</p>
+        </div>
+
+        <div class="card">
+            <span class="badge">ደረጃ 3</span>
+            <h3>ኮድ መጻፍ (Development)</h3>
+            <p>ይህ ዋናው የግንባታ ክፍል ሲሆን በሁለት ይከፈላል፦</p>
+            <ul style="margin-left: 20px; margin-top: 5px;">
+                <li><b>Frontend:</b> ተጠቃሚው በስክሪኑ ላይ የሚያየውና የሚነካው ክፍል።</li>
+                <li><b>Backend:</b> ከጀርባ ሆኖ መረጃ የሚያስቀምጥ (Database) እና ስሌቶችን የሚሰራ ክፍል።</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="badge">ደረጃ 4</span>
+            <h3>ሙከራ እና እርማት (Testing)</h3>
+            <p>የተሰራው ሶፍትዌር ስህተት (Bug) አለመኖሩን፣ በፍጥነት መስራቱን እና በተለያዩ ስልኮች ወይም ኮምፒውተሮች ላይ በትክክል መታየቱን የማረጋገጥ ሂደት ነው።</p>
+        </div>
+
+        <div class="card">
+            <span class="badge">ደረጃ 5</span>
+            <h3>ለተጠቃሚ ማድረስ (Deployment)</h3>
+            <p>ሶፍትዌሩ ተጠናቅቆ ሲፈተሽ ለሕዝብ ይለቀቃል። ለምሳሌ፡ ድረ-ገጽ ከሆነ ኢንተርኔት ላይ ይጫናል፣ የስልክ አፕ ከሆነ <b>Google Play Store</b> ወይም <b>App Store</b> ላይ ይገባል።</p>
+        </div>
+    </div>
+
+    <!-- ክፍል 2፡ የፕሮግራሚንግ ቋንቋዎች -->
+    <div id="tools" class="section">
+        <div class="card">
+            <h3>🌐 HTML, CSS እና JavaScript</h3>
+            <p>ድረ-ገጾችን (Websites) እና ቀላል የስልክ አፖችን ለመስራት የሚያገለግሉ መሰረታዊ ቋንቋዎች ናቸው።</p>
+            <div class="code-box">&lt;button onclick="alert('ሰላም!')"&gt;እዚህ ይጫኑ&lt;/button&gt;</div>
+        </div>
+
+        <div class="card">
+            <h3>📱 Flutter (Dart) እና React Native</h3>
+            <p>አንድ ጊዜ ኮድ በመጻፍ ለሁለቱም <b>Android</b> እና <b>iPhone (iOS)</b> የሚሰራ ዘመናዊ የሞባይል አፕ ለመስራት ያገለግላሉ።</p>
+        </div>
+
+        <div class="card">
+            <h3>🐍 Python</h3>
+            <p>ለመማር በጣም ቀላል የሆነ ቋንቋ ሲሆን ለአርቴፊሻል ኢንተለጀንስ (AI)፣ ለዳታ ትንተና እና ለድረ-ገጽ Backend በስፋት ይጠቅማል።</p>
+            <div class="code-box">print("እንኳን ወደ ሶፍትዌር ዓለም በደህና መጡ!")</div>
+        </div>
+
+        <div class="card">
+            <h3>🗄️ Database (SQL / Firebase)</h3>
+            <p>የተጠቃሚዎችን ስም፣ የይለፍ ቃል (Password) እና ሌሎች መረጃዎችን በቋሚነት ሴቭ አድርጎ የሚይዝ የመረጃ ቋት ነው።</p>
+        </div>
+    </div>
+
+    <!-- ክፍል 3፡ የሙከራ ጥያቄዎች -->
+    <div id="quiz" class="section">
+        <div class="card">
+            <h3>🧠 እውቀትዎን ይፈትሹ</h3>
+            <p style="margin-bottom: 15px; color: #64748b;">ትክክለኛውን መልስ ይምረጡ፦</p>
+
+            <p><b>1. ተጠቃሚው በስክሪኑ ላይ የሚያየው የሶፍትዌር ክፍል ምን ይባላል?</b></p>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">Backend</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">Frontend</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">Database</button>
+
+            <br>
+            <p><b>2. በሶፍትዌር ውስጥ ያለ ስህተት በእንግሊዝኛ ምን ይባላል?</b></p>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">Bug</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">Server</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">Domain</button>
+
+            <br>
+            <p><b>3. ለAndroid እና ለiPhone በአንድ ጊዜ አፕ ለመስራት የሚያገለግለው የቱ ነው?</b></p>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">HTML ብቻ</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">Flutter</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">SQL</button>
+
+            <div id="quiz-result"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openTab(tabId, btn) {
+        // ሁሉንም ገጾች መደበቅ
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(sec => sec.classList.remove('active'));
+
+        // የቁልፎችን active ምልክት ማንሳት
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(b => b.classList.remove('active'));
+
+        // የተመረጠውን ማሳየት
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function checkAnswer(button, isCorrect) {
+        // በተመሳሳይ ጥያቄ ስር ያሉ ቁልፎችን መቆለፍ
+        const parent = button.parentElement;
+        if (isCorrect) {
+            button.classList.add('correct');
+            button.innerHTML += " ✅ ትክክል!";
+        } else {
+            button.classList.add('wrong');
+            button.innerHTML += " ❌ ስህተት!";
+        }
+        button.disabled = true;
+    }
+</script>
+
+</body>
+</html>
