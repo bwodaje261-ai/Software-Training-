@@ -10,6 +10,7 @@
   margin: 0;
   padding: 0;
   font-family: sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 body {
   background-color: #f1f5f9;
@@ -74,10 +75,10 @@ input[name="tabs"] {
 #tab3:checked ~ .container #sec3,
 #tab4:checked ~ .container #sec4 {
   display: block;
-  animation: slideUp 0.35s ease;
+  animation: slideUp 0.3s ease;
 }
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(15px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .card {
@@ -105,13 +106,57 @@ input[name="tabs"] {
 .code-box {
   background: #0f172a;
   color: #38bdf8;
-  padding: 12px;
+  padding: 10px;
   border-radius: 8px;
   font-family: monospace;
-  margin-top: 10px;
+  margin: 10px 0;
   white-space: pre-wrap;
   word-break: break-word;
   direction: ltr;
+}
+.toggle-chk {
+  display: none;
+}
+.toggle-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-weight: bold;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+.toggle-btn::after {
+  content: "▼ ዝርዝሩን እይ";
+  font-size: 0.8rem;
+  background: #2563eb;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.toggle-chk:checked + .toggle-btn::after {
+  content: "▲ ዝጋ";
+  background: #64748b;
+}
+.detail-box {
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #bfdbfe;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 14px;
+  font-size: 0.92rem;
+  color: #1e293b;
+}
+.toggle-chk:checked + .toggle-btn {
+  border-radius: 8px 8px 0 0;
+}
+.toggle-chk:checked + .toggle-btn + .detail-box {
+  display: block;
 }
 .nav-btns {
   display: flex;
@@ -135,18 +180,19 @@ input[name="tabs"] {
   background: #e2e8f0;
   color: #1e293b;
 }
-.quiz-item {
-  margin-bottom: 20px;
-  border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 15px;
-}
-.quiz-item input {
+.quiz-box input {
   display: none;
+}
+.quiz-q {
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #0f172a;
 }
 .quiz-opt {
   display: block;
   padding: 12px;
-  margin: 8px 0;
+  margin: 6px 0;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background: #f8fafc;
@@ -173,10 +219,11 @@ input[name="tabs"] {
   background: #eff6ff;
   border: 2px solid #2563eb;
   border-radius: 10px;
-  padding: 15px;
+  padding: 16px;
   text-align: center;
-  margin-top: 15px;
+  margin-top: 20px;
   font-weight: bold;
+  font-size: 1.05rem;
   color: #1e3a8a;
 }
 .score-box span::after {
@@ -201,7 +248,7 @@ input[name="tabs"] {
 
 <header>
   <h1>💻 የሶፍትዌር አሰራር መማሪያ</h1>
-  <p>ከመጀመሪያው ሀሳብ እስከ ሙሉ አፕሊኬሽን ግንባታ</p>
+  <p>እያንዳንዱን ቁልፍ በመንካት ዝርዝር ማብራሪያውን ይመልከቱ</p>
 </header>
 
 <input type="radio" name="tabs" id="tab1" checked>
@@ -222,32 +269,51 @@ input[name="tabs"] {
     <div class="card">
       <span class="badge">ደረጃ 1</span>
       <h3>ዕቅድ እና ሀሳብ (Planning)</h3>
-      <p>ማንኛውም ሶፍትዌር የሚጀምረው "ምን ችግር እንፍታ?" ከሚል ጥያቄ ነው። የሶፍትዌሩ ዓላማ እና ተጠቃሚዎቹ በዝርዝር ይጻፋል።</p>
+      <p>ማንኛውም ሶፍትዌር የሚጀምረው "ምን ችግር እንፍታ?" ከሚል ጥያቄ ነው።</p>
+      <input type="checkbox" id="d1" class="toggle-chk">
+      <label for="d1" class="toggle-btn">ተጨማሪ ማብራሪያ</label>
+      <div class="detail-box">
+        • የሶፍትዌሩ ዋና ዓላማ እና የሚፈታው ችግር ይለያል።<br>
+        • ተጠቃሚዎቹ እነማን እንደሆኑ (ተማሪዎች፣ ነጋዴዎች...) ይወሰናል።<br>
+        • ምን ያህል ጊዜ እና ወጪ እንደሚጠይቅ ዕቅድ ይወጣል።
+      </div>
     </div>
 
     <div class="card">
       <span class="badge">ደረጃ 2</span>
       <h3>ንድፍ ማውጣት (UI/UX Design)</h3>
-      <p>ሶፍትዌሩ ሲከፈት ምን እንደሚመስል፣ ቁልፎቹ የት እንደሚቀመጡ በስዕል ወይም እንደ <b>Figma</b> ባሉ መተግበሪያዎች ይዘጋጃል።</p>
+      <p>ሶፍትዌሩ ሲከፈት ምን እንደሚመስልና ቁልፎቹ የት እንደሚቀመጡ የሚነደፍበት ነው።</p>
+      <input type="checkbox" id="d2" class="toggle-chk">
+      <label for="d2" class="toggle-btn">ተጨማሪ ማብራሪያ</label>
+      <div class="detail-box">
+        • <b>UI (User Interface):</b> የገጹ ቀለም፣ ጽሑፍ እና ውበት።<br>
+        • <b>UX (User Experience):</b> ተጠቃሚው አፑን ያለችግር በቀላሉ እንዲጠቀምበት ማድረግ።<br>
+        • ለዚህ ስራ <b>Figma</b> እና <b>Adobe XD</b> በስፋት ይጠቅማሉ።
+      </div>
     </div>
 
     <div class="card">
       <span class="badge">ደረጃ 3</span>
       <h3>ኮድ መጻፍ (Development)</h3>
-      <p><b>Frontend:</b> ተጠቃሚው በስክሪኑ ላይ የሚያየው ክፍል።<br>
-      <b>Backend:</b> ከጀርባ መረጃ የሚያስቀምጥ (Database) ክፍል።</p>
+      <p>ንድፉን ወደ እውነተኛ የሚሰራ ሶፍትዌር የመቀየር ሂደት ነው።</p>
+      <input type="checkbox" id="d3" class="toggle-chk">
+      <label for="d3" class="toggle-btn">ተጨማሪ ማብራሪያ</label>
+      <div class="detail-box">
+        • <b>Frontend:</b> ተጠቃሚው በስክሪኑ ላይ የሚያየውና የሚነካው ክፍል።<br>
+        • <b>Backend:</b> ከጀርባ ሆኖ መረጃ የሚያስቀምጥ (Database) እና ስሌት የሚሰራ ክፍል።
+      </div>
     </div>
 
     <div class="card">
-      <span class="badge">ደረጃ 4</span>
-      <h3>ሙከራ እና እርማት (Testing)</h3>
-      <p>ሶፍትዌሩ ስህተት (Bug) አለመኖሩን በተለያዩ ስልኮች እና ኮምፒውተሮች ላይ የማረጋገጥ ሂደት ነው።</p>
-    </div>
-
-    <div class="card">
-      <span class="badge">ደረጃ 5</span>
-      <h3>ለተጠቃሚ ማድረስ (Deployment)</h3>
-      <p>ድረ-ገጽ ከሆነ ኢንተርኔት ላይ ይጫናል፣ የስልክ አፕ ከሆነ <b>Google Play Store</b> ላይ ይለቀቃል።</p>
+      <span class="badge">ደረጃ 4 እና 5</span>
+      <h3>ሙከራ እና ለተጠቃሚ ማድረስ</h3>
+      <p>ስህተቶችን (Bugs) አርሞ ለሕዝብ መልቀቅ።</p>
+      <input type="checkbox" id="d4" class="toggle-chk">
+      <label for="d4" class="toggle-btn">ተጨማሪ ማብራሪያ</label>
+      <div class="detail-box">
+        • በተለያዩ ስልኮች ላይ ተሞክሮ ስህተት አለመኖሩ ይረጋገጣል።<br>
+        • ድረ-ገጽ ከሆነ ኢንተርኔት ላይ ይጫናል፣ የስልክ አፕ ከሆነ <b>Google Play Store</b> ላይ ይገባል።
+      </div>
     </div>
 
     <div class="nav-btns">
@@ -260,17 +326,37 @@ input[name="tabs"] {
       <h3>🌐 HTML, CSS እና JavaScript</h3>
       <p>ድረ-ገጾችን እና ቀላል የስልክ አፖችን ለመስራት የሚያገለግሉ መሰረታዊ ቋንቋዎች ናቸው።</p>
       <div class="code-box">&lt;button&gt;እዚህ ይጫኑ&lt;/button&gt;</div>
+      <input type="checkbox" id="d5" class="toggle-chk">
+      <label for="d5" class="toggle-btn">እዚህ ይጫኑ (ዝርዝር ማብራሪያ)</label>
+      <div class="detail-box">
+        • <b>HTML:</b> የገጹን አፅም (ጽሑፎችን፣ ቁልፎችን እና ምስሎችን) ይገነባል።<br>
+        • <b>CSS:</b> ገጹን ያስውባል (ቀለም፣ መጠን እና አቀማመጥ ይሰጣል)።<br>
+        • <b>JavaScript:</b> ቁልፎች ሲነኩ እንዲሰሩና ስሌት እንዲሰሩ ያደርጋል።<br>
+        • እነዚህን 3ቱን ተጠቅመው የሰሩትን ፋይል በቀጥታ ወደ <b>Android APK</b> መቀየር ይችላሉ!
+      </div>
     </div>
 
     <div class="card">
       <h3>📱 Flutter (Dart) እና React Native</h3>
-      <p>አንድ ጊዜ ኮድ በመጻፍ ለሁለቱም <b>Android</b> እና <b>iPhone</b> የሚሰራ አፕ ለመስራት ያገለግላሉ።</p>
+      <p>አንድ ጊዜ ኮድ በመጻፍ ለሁለቱም <b>Android</b> እና <b>iPhone</b> የሚሰራ አፕ መስሪያዎች ናቸው።</p>
+      <input type="checkbox" id="d6" class="toggle-chk">
+      <label for="d6" class="toggle-btn">እዚህ ይጫኑ (ዝርዝር ማብራሪያ)</label>
+      <div class="detail-box">
+        • <b>Flutter:</b> በGoogle የተሰራ ሲሆን <b>Dart</b> የተባለ ቋንቋ ይጠቀማል። በጣም ፈጣንና ዘመናዊ አፖችን ይሰራል።<br>
+        • <b>React Native:</b> በMeta (Facebook) የተሰራ ሲሆን በJavaScript ይሰራል።
+      </div>
     </div>
 
     <div class="card">
       <h3>🐍 Python</h3>
       <p>ለአርቴፊሻል ኢንተለጀንስ (AI) እና ለድረ-ገጽ Backend በስፋት የሚጠቅም ቀላል ቋንቋ ነው።</p>
       <div class="code-box">print("ሰላም ዓለም!")</div>
+      <input type="checkbox" id="d7" class="toggle-chk">
+      <label for="d7" class="toggle-btn">እዚህ ይጫኑ (ዝርዝር ማብራሪያ)</label>
+      <div class="detail-box">
+        • አጻጻፉ ከእንግሊዝኛ ቋንቋ ጋር ስለሚመሳሰል ለጀማሪዎች በጣም ቀላል ነው።<br>
+        • ለዳታ ትንተና፣ ለሮቦቲክስ፣ ለዌብሳይት ጀርባ (Django/Flask) እና ለAI በስፋት ያገለግላል።
+      </div>
     </div>
 
     <div class="nav-btns">
@@ -278,24 +364,42 @@ input[name="tabs"] {
       <label for="tab3" class="btn-next">ወደ 3. AI ቀጥል ➔</label>
     </div>
   </div>
-  <div id="sec3" class="section">
+
+    <div id="sec3" class="section">
     <div class="card">
       <span class="badge">አዲስ ቴክኖሎጂ</span>
       <h3>🤖 አርቴፊሻል ኢንተለጀንስ (AI)</h3>
-      <p>ኮምፒውተሮች እንደ ሰው እንዲያስቡ፣ ጽሑፍ እንዲጽፉ፣ ምስል እንዲፈጥሩ እና ኮድ እንዲያርሙ የሚያስችል የሶፍትዌር ዘርፍ ነው።</p>
+      <p>ኮምፒውተሮች እንደ ሰው እንዲያስቡና እንዲረዱ የሚያስችል ቴክኖሎጂ ነው።</p>
+      <input type="checkbox" id="d8" class="toggle-chk">
+      <label for="d8" class="toggle-btn">እዚህ ይጫኑ (ዝርዝር ማብራሪያ)</label>
+      <div class="detail-box">
+        • AI ጽሑፍ መጻፍ፣ ቋንቋ መተርጎም፣ ምስል መፍጠር እና ኮድ መጻፍ ይችላል።<br>
+        • ዛሬ ላይ ፕሮግራመሮች ሶፍትዌር በፍጥነት ለመስራት AIን እንደ ረዳት ይጠቀሙበታል።
+      </div>
     </div>
 
     <div class="card">
       <span class="badge">ጥበቃ</span>
       <h3>🔒 የሳይበር ደህንነት (Cybersecurity)</h3>
-      <p>የተጠቃሚዎችን የይለፍ ቃል (Password) እና የባንክ መረጃ ከሰርጎ ገቦች (Hackers) የመጠበቅ ጥበብ ነው።</p>
+      <p>የተጠቃሚዎችን መረጃ ከሰርጎ ገቦች (Hackers) የመጠበቅ ጥበብ ነው።</p>
+      <input type="checkbox" id="d9" class="toggle-chk">
+      <label for="d9" class="toggle-btn">እዚህ ይጫኑ (ዝርዝር ማብራሪያ)</label>
+      <div class="detail-box">
+        • የይለፍ ቃሎችን (Passwords) በምስጢር ኮድ (Encryption) መቀየር።<br>
+        • ባለሁለት ደረጃ ማረጋገጫ (2FA) በመጠቀም አካውንትን መጠበቅ።
+      </div>
     </div>
 
     <div class="card">
       <span class="badge">መሳሪያዎች</span>
       <h3>🛠️ ኮድ መጻፊያ መተግበሪያዎች</h3>
-      <p><b>በኮምፒውተር፡</b> VS Code, Android Studio<br>
-      <b>በስልክ፡</b> TrebEdit, Acode, Spck Editor</p>
+      <p>ኮድ ለመጻፍ የሚያገለግሉ ነፃ መተግበሪያዎች (Code Editors)።</p>
+      <input type="checkbox" id="d10" class="toggle-chk">
+      <label for="d10" class="toggle-btn">እዚህ ይጫኑ (ዝርዝር ማብራሪያ)</label>
+      <div class="detail-box">
+        • <b>በኮምፒውተር፡</b> VS Code, Android Studio, Sublime Text<br>
+        • <b>በስልክ (Android)፡</b> TrebEdit, Acode, Spck Editor
+      </div>
     </div>
 
     <div class="nav-btns">
@@ -305,23 +409,26 @@ input[name="tabs"] {
   </div>
 
   <div id="sec4" class="section">
-    <div class="card">
+    <div class="card quiz-box">
       <h3>🧠 እውቀትዎን ይፈትሹ</h3>
 
+      <p class="quiz-q">1. ተጠቃሚው በስክሪኑ ላይ የሚያየው ክፍል ምን ይባላል?</p>
       <input type="radio" name="q1" id="q1a" class="ans-wrong">
-      <label for="q1a" class="quiz-opt">1ሀ. Backend (ተጠቃሚው የሚያየው ክፍል)</label>
+      <label for="q1a" class="quiz-opt">ሀ. Backend</label>
       <input type="radio" name="q1" id="q1b" class="ans-correct">
-      <label for="q1b" class="quiz-opt">1ለ. Frontend (ተጠቃሚው የሚያየው ክፍል)</label>
+      <label for="q1b" class="quiz-opt">ለ. Frontend</label>
 
+      <p class="quiz-q">2. በሶፍትዌር ውስጥ ያለ ስህተት በእንግሊዝኛ ምን ይባላል?</p>
       <input type="radio" name="q2" id="q2a" class="ans-correct">
-      <label for="q2a" class="quiz-opt">2ሀ. Bug (በሶፍትዌር ውስጥ ያለ ስህተት)</label>
+      <label for="q2a" class="quiz-opt">ሀ. Bug</label>
       <input type="radio" name="q2" id="q2b" class="ans-wrong">
-      <label for="q2b" class="quiz-opt">2ለ. Server (በሶፍትዌር ውስጥ ያለ ስህተት)</label>
+      <label for="q2b" class="quiz-opt">ለ. Server</label>
 
+      <p class="quiz-q">3. ለAndroid እና ለiPhone በአንድ ጊዜ አፕ መስሪያው የቱ ነው?</p>
       <input type="radio" name="q3" id="q3a" class="ans-wrong">
-      <label for="q3a" class="quiz-opt">3ሀ. HTML ብቻ (ለAndroid እና iPhone)</label>
+      <label for="q3a" class="quiz-opt">ሀ. HTML ብቻ</label>
       <input type="radio" name="q3" id="q3b" class="ans-correct">
-      <label for="q3b" class="quiz-opt">3ለ. Flutter (ለAndroid እና iPhone)</label>
+      <label for="q3b" class="quiz-opt">ለ. Flutter</label>
 
       <div class="score-box">
         🏆 አጠቃላይ ውጤትዎ፡ <span></span>
@@ -336,3 +443,4 @@ input[name="tabs"] {
 </body>
 </html>
 
+  
